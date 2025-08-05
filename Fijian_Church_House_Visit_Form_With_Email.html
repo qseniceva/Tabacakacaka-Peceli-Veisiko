@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fijian Church House Visit Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f2f2f2;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      flex: 1;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    @media(max-width: 480px) {
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Fijian Methodist Church – House/Family Visit Form</h2>
+    <form id="visitForm">
+      <label for="familyName">Family Name:</label>
+      <input type="text" id="familyName" name="Family Name" required>
+
+      <label for="address">Home Address:</label>
+      <input type="text" id="address" name="Home Address" required>
+
+      <label for="headOfHouse">Head of Household:</label>
+      <input type="text" id="headOfHouse" name="Head of Household">
+
+      <label for="members">List of Family Members:</label>
+      <textarea id="members" name="List of Family Members" rows="4"></textarea>
+
+      <label for="prayerNeeds">Prayer Needs:</label>
+      <textarea id="prayerNeeds" name="Prayer Needs" rows="3"></textarea>
+
+      <label for="comments">Pastoral Comments:</label>
+      <textarea id="comments" name="Pastoral Comments" rows="3"></textarea>
+
+      <div class="buttons">
+        <button type="button" onclick="saveToFile()">Submit & Save</button>
+        <button type="button" onclick="sendEmail()">Submit & Email</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function saveToFile() {
+      const form = document.getElementById('visitForm');
+      const data = new FormData(form);
+      let output = 'Fijian Methodist Church – House/Family Visit Form\n\n';
+
+      for (const [key, value] of data.entries()) {
+        output += key + ': ' + value + '\n';
+      }
+
+      const blob = new Blob([output], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'house_visit_form.txt';
+      link.click();
+    }
+
+    function sendEmail() {
+      const form = document.getElementById('visitForm');
+      const data = new FormData(form);
+      let body = 'Fijian Methodist Church – House/Family Visit Form\n\n';
+
+      for (const [key, value] of data.entries()) {
+        body += key + ': ' + value + '\n';
+      }
+
+      const email = 'qseniceva@gmail.com';
+      const subject = encodeURIComponent('House Visit Form Submission');
+      const bodyEncoded = encodeURIComponent(body);
+
+      window.location.href = `mailto:${email}?subject=${subject}&body=${bodyEncoded}`;
+    }
+  </script>
+</body>
+</html>
